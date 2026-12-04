@@ -1,0 +1,3 @@
+-r mail_analyzer_login/app/requirements.txt
+pytest
+pytest-aiohttp

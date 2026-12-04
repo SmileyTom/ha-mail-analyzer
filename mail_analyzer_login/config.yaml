@@ -1,0 +1,29 @@
+name: mail-analyzer sign-in
+version: "0.1.0"
+slug: mail_analyzer_login
+description: Opens mail-analyzer from the sidebar and signs you in with your Home Assistant user
+url: https://github.com/SmileyTom/ha-mail-analyzer
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8099
+ingress_stream: false
+panel_icon: mdi:email-search-outline
+panel_title: Mail-Analyzer
+# Only Home Assistant admins see and open the panel. mail-analyzer still lets in only the
+# Home Assistant users an admin linked there. Set to false to let other linked users in too.
+panel_admin: true
+# no ports: the app is reached only through Ingress (the Supervisor checks the session and
+# removes X-Remote-User-* headers a browser sends)
+options:
+  mail_analyzer_url: ""
+  open_in: window
+  start_page: ""
+schema:
+  mail_analyzer_url: str?
+  open_in: list(window|tab)
+  start_page: str?

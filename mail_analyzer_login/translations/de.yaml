@@ -1,0 +1,16 @@
+configuration:
+  mail_analyzer_url:
+    name: Adresse von mail-analyzer
+    description: >-
+      Die Adresse von mail-analyzer genau so, wie sie dort unter Einstellungen → Sicherheit →
+      Anmeldung über Home Assistant eingetragen ist, z. B. https://mail.example.org oder
+      http://192.168.1.20:8081 (Schema, Host, optional Port; kein Pfad, kein / am Ende). Dein
+      Browser muss sie erreichen können.
+  open_in:
+    name: Öffnen in
+    description: >-
+      window: mail-analyzer ersetzt Home Assistant in diesem Fenster. tab: Ein Knopf öffnet es in
+      einem neuen Tab.
+  start_page:
+    name: Startseite
+    description: Optionale Seite von mail-analyzer nach der Anmeldung, z. B. /status. Leer für die Startseite.
