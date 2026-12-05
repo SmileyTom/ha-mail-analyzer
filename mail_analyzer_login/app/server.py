@@ -193,6 +193,12 @@ def _guard(request: web.Request) -> tuple[str | None, web.Response | None]:
     return user, None
 
 
+def companion_app(request: web.Request) -> bool:
+    """The Home Assistant companion app: "Home Assistant/2025.x (io.robbie.HomeAssistant …)"
+    on iOS and macOS, "Home Assistant/…" on Android."""
+    return "Home Assistant/" in request.headers.get("User-Agent", "")
+
+
 async def index(request: web.Request) -> web.Response:
     user, refused = _guard(request)
     if refused:
@@ -217,8 +223,11 @@ async def index(request: web.Request) -> web.Response:
     label = "mail-analyzer öffnen" if de else "Open mail-analyzer"
     hint = (f"Öffnet {html.escape(opts.url)} und meldet dich mit deinem Home-Assistant-Benutzer an." if de
             else f"Opens {html.escape(opts.url)} and signs you in with your Home Assistant user.")
-    target = ' target="_blank" rel="noopener noreferrer"' if opts.open_in == "tab" else ""
-    auto = '<script src="go.js"></script>' if opts.open_in == "window" else ""
+    # the Home Assistant app (iPhone, Android) opens a new tab without the Home Assistant
+    # session: there the sign-in never arrives – always this window
+    open_in = "window" if companion_app(request) else opts.open_in
+    target = ' target="_blank" rel="noopener noreferrer"' if open_in == "tab" else ""
+    auto = '<script src="go.js"></script>' if open_in == "window" else ""
     return _page(request, "mail-analyzer",
                  f'<h1>mail-analyzer</h1><p class=muted>{hint}</p>'
                  f'<a class="btn" id="go" href="go"{target}>{label}</a>{auto}')

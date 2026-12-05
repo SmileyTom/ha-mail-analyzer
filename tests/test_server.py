@@ -136,6 +136,21 @@ async def test_index_window_and_tab(client, options):
     assert "script-src 'self'" in (await client.get("/", headers=H)).headers["Content-Security-Policy"]
 
 
+async def test_companion_app_always_opens_in_this_window(client, options):
+    """A new tab of the Home Assistant app has no Home Assistant session (iPhone):
+    the option "tab" does not apply there – browsers keep it."""
+    options(open_in="tab")
+    ios = "Home Assistant/2025.11 (io.robbie.HomeAssistant; build:1; iOS 18.1.0) Mozilla/5.0 (iPhone)"
+    text = await (await client.get("/", headers={**H, "User-Agent": ios})).text()
+    assert "go.js" in text and 'target="_blank"' not in text
+    android = "Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile Safari/537.36 Home Assistant/2025.11.1-1"
+    text = await (await client.get("/", headers={**H, "User-Agent": android})).text()
+    assert "go.js" in text and 'target="_blank"' not in text
+    desktop = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15"
+    text = await (await client.get("/", headers={**H, "User-Agent": desktop})).text()
+    assert 'target="_blank"' in text and "go.js" not in text
+
+
 async def test_page_language(client):
     text = await (await client.get("/", headers={**H, "Accept-Language": "de-DE,de;q=0.9"})).text()
     assert "mail-analyzer öffnen" in text

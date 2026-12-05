@@ -1,5 +1,5 @@
 name: mail-analyzer sign-in
-version: "0.1.0"
+version: "0.1.1"
 slug: mail_analyzer_login
 description: Opens mail-analyzer from the sidebar and signs you in with your Home Assistant user
 url: https://github.com/SmileyTom/ha-mail-analyzer

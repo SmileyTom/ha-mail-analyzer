@@ -31,7 +31,7 @@ it inside Home Assistant; it hands the sign-in over and your browser moves to ma
 | Option | Meaning |
 |---|---|
 | `mail_analyzer_url` | Address of mail-analyzer, exactly as entered there: scheme, host, optional port; no path, no trailing `/`. Your browser must be able to open it. |
-| `open_in` | `window` (default): mail-analyzer replaces Home Assistant in this window (back returns to the page before). `tab`: a button opens it in a new tab. |
+| `open_in` | `window` (default): mail-analyzer replaces Home Assistant in this window (back returns to the page before). `tab`: a button opens it in a new tab – in browsers only; the Home Assistant app always uses `window` (its new tabs have no Home Assistant session). |
 | `start_page` | Optional page to open after signing in, e.g. `/status`. |
 
 ## Good to know
@@ -47,5 +47,11 @@ it inside Home Assistant; it hands the sign-in over and your browser moves to ma
   linked users in any case.
 - **New key:** delete `ed25519_private.pem` from the app's data (or reinstall the app) and enter
   the new public key in mail-analyzer. The old key stops working at once.
+- **On the phone (Home Assistant app):** passkeys do not work inside the Home Assistant app –
+  Apple allows them in an app's web view only for the app's own domains. Use the one-time code
+  there, or save mail-analyzer to the home screen from Safari (Android: Chrome) and use passkeys
+  there. Switching to the authenticator app and back may reload the Home Assistant app: open the
+  panel again and enter a fresh code. The blue Home Assistant logo between the pages is the app's
+  loading screen.
 - The app never logs tokens. It refuses requests that do not come from the Supervisor, that carry
   no Home Assistant user or that another website starts.
